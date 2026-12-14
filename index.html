@@ -246,7 +246,7 @@
             <div class="flex items-center justify-between gap-2">
                 <div class="min-w-0">
                     <div class="font-black text-[11px] uppercase tracking-wider text-amber-900">⏳ Caricamento in sospeso</div>
-                    <p id="resume-global-text" class="text-xs font-bold text-amber-800 truncate">0 capitoli su 0 completati</p>
+                    <p id="resume-global-text" class="text-xs font-bold text-amber-800 truncate">0 sezioni su 0 completate</p>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
                     <button type="button" onclick="resumePendingGeneration()" class="px-3 py-1.5 rounded-xl font-black text-xs uppercase btn-3d btn-orange">
@@ -355,7 +355,7 @@
     <script>
         /**
          * ============================================================================
-         * 1. CONFIGURAZIONE PDF.JS (Worker sicuro)
+         * 1. CONFIGURAZIONE PDF.JS (Worker sicuro + estrazione strutturata per pagina)
          * ============================================================================
          */
         try {
@@ -420,21 +420,21 @@
 
         /**
          * ============================================================================
-         * 3. CORSO BASE PATENTE NAUTICA (4 Unità x 3 Tappe = 12 Lezioni Complete)
+         * 3. CORSO BASE PATENTE NAUTICA (4 Sezioni x 3 Tappe = 12 Lezioni Complete)
          * ============================================================================
          */
         const DEFAULT_UNITS = [
             {
                 id: 'unit-1',
-                title: 'Unità 1: Normativa & Dotazioni',
-                subtitle: 'Limiti di navigazione, patenti e sicurezza a bordo',
+                title: 'Sicurezza, Dotazioni e Normativa',
+                subtitle: 'Limiti di navigazione, patenti e emergenze a bordo',
                 color: 'green',
                 hex: '#58cc02',
                 darkHex: '#46a302',
                 lessons: [
                     {
                         id: 'u1-l1',
-                        title: 'Categorie di Patenti',
+                        title: 'Categorie di Patenti e Limiti',
                         icon: '📜',
                         questions: [
                             {
@@ -476,7 +476,7 @@
                     },
                     {
                         id: 'u1-l2',
-                        title: 'Dotazioni di Sicurezza',
+                        title: 'Dotazioni di Sicurezza Costiere',
                         icon: '🛟',
                         questions: [
                             {
@@ -518,7 +518,7 @@
                     },
                     {
                         id: 'u1-l3',
-                        title: 'Documenti e Comando',
+                        title: 'Documenti e Responsabilità del Comando',
                         icon: '📋',
                         questions: [
                             {
@@ -552,15 +552,15 @@
             },
             {
                 id: 'unit-2',
-                title: 'Unità 2: Fanali & Segnali Diurni',
-                subtitle: 'Riconoscere le unità di notte e i segnali diurni',
+                title: 'Fanali, Luci e Segnali Diurni',
+                subtitle: 'Riconoscere le unità di notte, in nebbia e di giorno',
                 color: 'blue',
                 hex: '#1cb0f6',
                 darkHex: '#1899d6',
                 lessons: [
                     {
                         id: 'u2-l1',
-                        title: 'Fanali di Via Base',
+                        title: 'Fanali di Via e Settori di Visibilità',
                         icon: '🚨',
                         questions: [
                             {
@@ -607,7 +607,7 @@
                     },
                     {
                         id: 'u2-l2',
-                        title: 'Segnali di Fonda e Incaglio',
+                        title: 'Segnali di Fonda, Incaglio e Nebbia',
                         icon: '⚓',
                         questions: [
                             {
@@ -648,7 +648,7 @@
                     },
                     {
                         id: 'u2-l3',
-                        title: 'Segnali di Soccorso',
+                        title: 'Segnali di Soccorso e VHF',
                         icon: '🆘',
                         questions: [
                             {
@@ -677,15 +677,15 @@
             },
             {
                 id: 'unit-3',
-                title: 'Unità 3: Precedenze COLREG',
-                subtitle: 'Regole per evitare gli abbordi in mare e manovre',
+                title: 'Precedenze e Regole di Governo COLREG',
+                subtitle: 'Regole per evitare gli abbordi in mare, manovre e ormeggio',
                 color: 'purple',
                 hex: '#ce82ff',
                 darkHex: '#a55eea',
                 lessons: [
                     {
                         id: 'u3-l1',
-                        title: 'Incroci a Motore',
+                        title: 'Incroci, Rotte Opposte e Sorpasso',
                         icon: '🚤',
                         questions: [
                             {
@@ -722,7 +722,7 @@
                     },
                     {
                         id: 'u3-l2',
-                        title: 'Precedenze a Vela',
+                        title: 'Precedenze a Vela e Gerarchia',
                         icon: '⛵',
                         questions: [
                             {
@@ -763,7 +763,7 @@
                     },
                     {
                         id: 'u3-l3',
-                        title: 'Ormeggio ed Elica',
+                        title: 'Evoluzioni dell\'Elica e Nodi',
                         icon: '🪢',
                         questions: [
                             {
@@ -797,15 +797,15 @@
             },
             {
                 id: 'unit-4',
-                title: 'Unità 4: Meteo & Carteggio Base',
-                subtitle: 'Rosa dei venti, pressione atmosferica e coordinate',
+                title: 'Meteorologia e Carteggio Nautico',
+                subtitle: 'Venti del Mediterraneo, barometro, coordinate e rotta',
                 color: 'orange',
                 hex: '#ff9600',
                 darkHex: '#e58600',
                 lessons: [
                     {
                         id: 'u4-l1',
-                        title: 'La Rosa dei Venti',
+                        title: 'Venti, Barometro e Brezze',
                         icon: '🧭',
                         questions: [
                             {
@@ -848,7 +848,7 @@
                     },
                     {
                         id: 'u4-l2',
-                        title: 'Miglio Nautico e Nodo',
+                        title: 'Miglio Nautico, Nodi e Scale',
                         icon: '🗺️',
                         questions: [
                             {
@@ -880,7 +880,7 @@
                     },
                     {
                         id: 'u4-l3',
-                        title: 'Latitudine e Longitudine',
+                        title: 'Coordinate, Rotte e Declinazione',
                         icon: '🌐',
                         questions: [
                             {
@@ -914,11 +914,11 @@
 
         /**
          * ============================================================================
-         * 4. STATO APPLICAZIONE, CHECKPOINT RESUME & LOCALSTORAGE V4
+         * 4. STATO APPLICAZIONE, CHECKPOINT RESUME & LOCALSTORAGE V5
          * ============================================================================
          */
-        const STORAGE_KEY = 'nauticalingo_state_v4';
-        const PENDING_JOB_KEY = 'nauticalingo_pending_job_v4';
+        const STORAGE_KEY = 'nauticalingo_state_v5';
+        const PENDING_JOB_KEY = 'nauticalingo_pending_job_v5';
 
         let appState = {
             xp: 0,
@@ -950,9 +950,7 @@
 
         function loadState() {
             try {
-                localStorage.removeItem('nauticalingo_state_v1');
-                localStorage.removeItem('nauticalingo_state_v2');
-                localStorage.removeItem('nauticalingo_pending_job_v2');
+                ['nauticalingo_state_v1', 'nauticalingo_state_v2', 'nauticalingo_state_v4', 'nauticalingo_pending_job_v2', 'nauticalingo_pending_job_v4'].forEach(k => localStorage.removeItem(k));
             } catch (e) {}
 
             try {
@@ -1076,7 +1074,7 @@
             if (pendingJob && !isGenerationRunning && pendingJob.nextChapterIndex < pendingJob.chapters.length) {
                 if (banner) banner.classList.remove('hidden');
                 if (textEl) {
-                    textEl.textContent = `${pendingJob.nextChapterIndex} capitoli su ${pendingJob.chapters.length} completati (${pendingJob.label || 'Manuale'})`;
+                    textEl.textContent = `${pendingJob.nextChapterIndex} sezioni su ${pendingJob.chapters.length} completate (${pendingJob.label || 'Manuale'})`;
                 }
                 if (dot) dot.classList.remove('hidden');
             } else {
@@ -1136,7 +1134,7 @@
 
         /**
          * ============================================================================
-         * 6. TAB 1: PERCORSO DUOLINGO (Renderizzazione immediata e serpentina 3D)
+         * 6. TAB 1: PERCORSO DUOLINGO (Sezioni tematiche e tappe granulari)
          * ============================================================================
          */
         function renderPathTab() {
@@ -1166,12 +1164,12 @@
 
                 html += `
                     <section class="relative">
-                        <!-- Banner Unità -->
+                        <!-- Banner Sezione / Capitolo -->
                         <div class="rounded-2xl p-4 text-white shadow-sm mb-8 flex items-center justify-between" style="background-color: ${unit.hex || '#58cc02'}; border-bottom: 4px solid ${unit.darkHex || '#46a302'};">
                             <div class="pr-2 min-w-0">
                                 <div class="flex items-center gap-2 flex-wrap">
                                     <h2 class="font-brand font-bold text-lg leading-tight">${escapeHtml(unit.title)}</h2>
-                                    ${isCustom ? '<span class="bg-white/25 text-[10px] font-black uppercase px-2 py-0.5 rounded-full">PDF / File</span>' : ''}
+                                    ${isCustom ? '<span class="bg-white/25 text-[10px] font-black uppercase px-2 py-0.5 rounded-full">Dal tuo file</span>' : ''}
                                 </div>
                                 <p class="text-white/90 text-xs font-bold mt-1">${escapeHtml(unit.subtitle || '')}</p>
                             </div>
@@ -1180,7 +1178,7 @@
                                     ${completedCount}/${lessons.length}
                                 </div>
                                 ${isCustom ? `
-                                    <button type="button" onclick="deleteCustomUnit('${unit.id}')" title="Elimina capitolo" class="bg-black/20 hover:bg-black/35 p-1.5 rounded-xl text-white text-xs font-black">
+                                    <button type="button" onclick="deleteCustomUnit('${unit.id}')" title="Elimina sezione" class="bg-black/20 hover:bg-black/35 p-1.5 rounded-xl text-white text-xs font-black">
                                         🗑️
                                     </button>
                                 ` : ''}
@@ -1229,7 +1227,7 @@
                                 ${isCompleted ? '⭐' : (isUnlocked ? (lesson.icon || '⚓') : '🔒')}
                             </button>
 
-                            <span class="mt-2 text-xs font-extrabold text-center max-w-[140px] leading-tight ${isUnlocked ? 'text-gray-700' : 'text-gray-400'}">
+                            <span class="mt-2 text-xs font-extrabold text-center max-w-[165px] leading-tight ${isUnlocked ? 'text-gray-700' : 'text-gray-400'}">
                                 ${escapeHtml(lesson.title)}
                             </span>
                         </div>
@@ -1239,7 +1237,6 @@
                 html += `</div></section>`;
             });
 
-            // Footer discreto con Reset Dati
             html += `
                 <div class="pt-6 border-t border-gray-200 text-center">
                     <button type="button" onclick="confirmResetInline(this)" class="text-xs font-bold text-gray-400 hover:text-rose-500 underline">
@@ -1270,7 +1267,280 @@
 
         /**
          * ============================================================================
-         * 7. TAB 2: CARICA FILE MULTIPLI & PDF GRANDI (160+ PAGINE) CON RESUME
+         * 7. RILEVAMENTO SEMANTICO SEZIONI, SOTTO-ARGOMENTI E GENERAZIONE APPROFONDITA
+         * ============================================================================
+         */
+        const NAUTICAL_TOPIC_RULES = [
+            {
+                key: 'precedenze_colreg',
+                title: 'Precedenze e Regole di Governo COLREG',
+                subtitle: 'Rotte opposte, incroci, sorpasso, mure a vela e priorità in mare',
+                icon: '🚤',
+                keywords: ['precedenza', 'colreg', 'abbordaggio', 'rotta opposta', 'incrocio', 'sorpasso', 'mure', 'dritta', 'sinistra', 'sopravvento', 'sottovento', 'governo']
+            },
+            {
+                key: 'fanali_segnali',
+                title: 'Fanali, Luci e Segnali Diurni o Acustici',
+                subtitle: 'Settori luminosi, palloni neri, coni, fonda, incaglio, nebbia e VHF',
+                icon: '🚨',
+                keywords: ['fanale', 'fanali', 'luce', 'luci', 'pallone', 'cono', 'fonda', 'ancora', 'incaglio', 'nebbia', 'acustico', 'mayday', 'pan pan', 'vhf', 'canale 16']
+            },
+            {
+                key: 'sicurezza_dotazioni',
+                title: 'Sicurezza, Dotazioni e Emergenze in Mare',
+                subtitle: 'Limiti di navigazione, giubbotti, zattere, fuochi, estintori e documenti',
+                icon: '🛟',
+                keywords: ['sicurezza', 'dotazione', 'dotazioni', 'giubbotto', 'zattera', 'salvagente', 'razzi', 'fuochi', 'boetta', 'estintore', 'patente', 'natante', 'imbarcazione', 'miglia']
+            },
+            {
+                key: 'carteggio_navigazione',
+                title: 'Carteggio, Coordinate, Bussola e Rotta',
+                subtitle: 'Latitudine, longitudine, miglio nautico, nodi, declinazione, deriva e scarroccio',
+                icon: '🧭',
+                keywords: ['carteggio', 'carta nautica', 'latitudine', 'longitudine', 'equatore', 'greenwich', 'miglio', 'nodo', 'nodi', 'bussola', 'declinazione', 'deviazione', 'rotta', 'scarroccio', 'deriva', 'punto nave']
+            },
+            {
+                key: 'meteorologia_venti',
+                title: 'Meteorologia, Venti e Stato del Mare',
+                subtitle: 'Rosa dei venti, pressione atmosferica, barometro, fronti e brezze',
+                icon: '🌊',
+                keywords: ['meteo', 'meteorologia', 'vento', 'venti', 'tramontana', 'grecale', 'levante', 'scirocco', 'ostro', 'libeccio', 'ponente', 'maestrale', 'barometro', 'pressione', 'brezza', 'burrasca', 'mare']
+            },
+            {
+                key: 'manovre_ormeggio_motore',
+                title: 'Manovre, Ormeggio, Nodi e Propulsione',
+                subtitle: 'Effetto elica, timone, cime d\'ormeggio, nodi marinari e impianto motore',
+                icon: '🪢',
+                keywords: ['ormeggio', 'ancoraggio', 'elica', 'timone', 'nodo', 'nodi', 'gassa', 'bitta', 'cima', 'motore', 'raffreddamento', 'carburante', 'sentina', 'manovra']
+            },
+            {
+                key: 'vela_assetto',
+                title: 'Teoria della Vela, Andature e Assetto',
+                subtitle: 'Randa, fiocco, bolina, traverso, lasco, poppa, virata e abbattuta',
+                icon: '⛵',
+                keywords: ['vela', 'vele', 'randa', 'fiocco', 'genoa', 'albero', 'boma', 'bolina', 'traverso', 'lasco', 'poppa', 'virata', 'abbattuta', 'orza', 'poggia']
+            }
+        ];
+
+        function classifyTopicFromText(sampleText) {
+            const lower = (sampleText || '').toLowerCase();
+            let bestRule = null;
+            let bestScore = 0;
+
+            for (const rule of NAUTICAL_TOPIC_RULES) {
+                let score = 0;
+                for (const kw of rule.keywords) {
+                    const matches = lower.split(kw).length - 1;
+                    if (matches > 0) score += matches * (kw.length > 5 ? 2 : 1);
+                }
+                if (score > bestScore) {
+                    bestScore = score;
+                    bestRule = rule;
+                }
+            }
+            return bestScore >= 2 ? bestRule : null;
+        }
+
+        function isHeadingLine(line) {
+            const trimmed = (line || '').trim();
+            if (!trimmed || trimmed.length < 4 || trimmed.length > 95) return false;
+            if (/[.!?;]$/.test(trimmed) && !/^(capitolo|sezione|modulo|parte|unità|unita)\b/i.test(trimmed)) {
+                return false;
+            }
+            if (/^(capitolo|cap\.?|sezione|sez\.?|modulo|parte|unità|unita)\s+[\divxlcdm]+/i.test(trimmed)) {
+                return true;
+            }
+            if (/^\d{1,2}(?:\.\d{1,2})?\s+[A-ZÀ-Ü][A-Za-zÀ-ÖØ-öø-ÿ'’,\s-]{3,75}$/.test(trimmed)) {
+                return true;
+            }
+            const letters = trimmed.replace(/[^A-Za-zÀ-ÖØ-öø-ÿ]/g, '');
+            const upper = trimmed.replace(/[^A-ZÀ-ÖØ-öø-ÿ]/g, '');
+            if (letters.length >= 6 && upper.length / letters.length >= 0.78 && trimmed.split(/\s+/).length <= 9) {
+                return true;
+            }
+            return false;
+        }
+
+        function cleanHeadingTitle(rawHeading) {
+            return String(rawHeading || '')
+                .replace(/^(capitolo|cap\.?|sezione|sez\.?|modulo|parte|unità|unita)\s*[\divxlcdm]*[:.\-\s]*/i, '')
+                .replace(/^\d{1,2}(?:\.\d{1,2})?[:.\-\s]+/, '')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        function deriveSubtopicLabel(chunkText, indexInSection, sectionTitle) {
+            const sentences = chunkText
+                .split(/(?<=[.!?])\s+/)
+                .map(s => s.trim())
+                .filter(s => s.length > 20);
+
+            const firstSentence = sentences[0] || chunkText.trim();
+            const headingMatch = firstSentence.match(/^([A-ZÀ-Ü][A-Za-zÀ-ÖØ-öø-ÿ\s,'’]{4,48}?)(?::|\s+è\b|\s+sono\b|\s+indica\b|\s+consiste\b)/);
+            if (headingMatch && headingMatch[1]) {
+                return `${headingMatch[1].trim()} (${indexInSection + 1})`;
+            }
+
+            const matchedRule = classifyTopicFromText(chunkText);
+            if (matchedRule) {
+                const shortSub = matchedRule.title.split(',')[0].split(' e ')[0].trim();
+                return `${shortSub} — Parte ${indexInSection + 1}`;
+            }
+
+            const words = firstSentence
+                .replace(/[^A-Za-zÀ-ÖØ-öø-ÿ0-9\s'-]/g, ' ')
+                .split(/\s+/)
+                .filter(w => w.length > 2)
+                .slice(0, 5)
+                .join(' ');
+
+            return words ? `${words} (${indexInSection + 1})` : `${sectionTitle} — Tappa ${indexInSection + 1}`;
+        }
+
+        /**
+         * Suddivide una o più fonti testuali/PDF in sezioni tematiche ben titolate,
+         * ciascuna scomposta in tante tappe granulari per coprire ogni argomento senza salti.
+         */
+        function splitCorpusIntoChapters(sources, customMainTitle) {
+            const chapters = [];
+            const SUBTOPIC_CHUNK_SIZE = 1900; // Più granulare così ogni sotto-argomento ha la sua tappa dedicata
+            const MAX_CHUNKS_PER_SECTION = 8;
+
+            sources.forEach((src) => {
+                const structuredText = (src.structuredText || src.text || '')
+                    .replace(/\r\n/g, '\n')
+                    .replace(/[ \t]+/g, ' ')
+                    .trim();
+                if (!structuredText) return;
+
+                const lines = structuredText.split('\n').map(l => l.trim()).filter(Boolean);
+                const rawSections = [];
+                let currentHeading = '';
+                let currentBuffer = [];
+
+                for (const line of lines) {
+                    if (isHeadingLine(line) && currentBuffer.join(' ').length > 220) {
+                        rawSections.push({
+                            heading: cleanHeadingTitle(currentHeading),
+                            text: currentBuffer.join(' ').trim()
+                        });
+                        currentHeading = line;
+                        currentBuffer = [];
+                    } else {
+                        if (!currentHeading && isHeadingLine(line)) {
+                            currentHeading = line;
+                        } else {
+                            currentBuffer.push(line);
+                        }
+                    }
+                }
+                if (currentBuffer.join(' ').trim().length > 30) {
+                    rawSections.push({
+                        heading: cleanHeadingTitle(currentHeading),
+                        text: currentBuffer.join(' ').trim()
+                    });
+                }
+
+                // Se il testo non aveva interruzioni a capo esplicite, suddividilo in blocchi ampi
+                const baseBlocks = rawSections.length > 0
+                    ? rawSections
+                    : [{ heading: '', text: structuredText.replace(/\s+/g, ' ').trim() }];
+
+                const expandedSections = [];
+                baseBlocks.forEach((blk) => {
+                    const txt = blk.text.replace(/\s+/g, ' ').trim();
+                    if (!txt) return;
+                    const maxPerSection = SUBTOPIC_CHUNK_SIZE * MAX_CHUNKS_PER_SECTION;
+                    if (txt.length <= maxPerSection) {
+                        expandedSections.push({ heading: blk.heading, text: txt });
+                    } else {
+                        let pos = 0;
+                        let partNum = 1;
+                        while (pos < txt.length) {
+                            let end = Math.min(pos + maxPerSection, txt.length);
+                            if (end < txt.length) {
+                                const dot = txt.lastIndexOf('.', end);
+                                if (dot > pos + maxPerSection * 0.7) end = dot + 1;
+                            }
+                            const slice = txt.slice(pos, end).trim();
+                            if (slice.length > 40) {
+                                const suffix = blk.heading ? `${blk.heading} (${partNum})` : `Parte ${partNum}`;
+                                expandedSections.push({ heading: suffix, text: slice });
+                                partNum++;
+                            }
+                            pos = end;
+                        }
+                    }
+                });
+
+                expandedSections.forEach((sec) => {
+                    const topicRule = classifyTopicFromText(sec.text.slice(0, 2800));
+                    let sectionTitle = '';
+                    let sectionSubtitle = '';
+                    let sectionIcon = topicRule ? topicRule.icon : '⚓';
+
+                    if (sec.heading && sec.heading.length >= 4) {
+                        sectionTitle = sec.heading;
+                        sectionSubtitle = topicRule
+                            ? `${topicRule.subtitle} • Argomenti completi`
+                            : `Analisi completa degli argomenti della sezione`;
+                    } else if (topicRule) {
+                        sectionTitle = topicRule.title;
+                        sectionSubtitle = topicRule.subtitle;
+                    } else {
+                        const firstWords = sec.text
+                            .replace(/[^A-Za-zÀ-ÖØ-öø-ÿ0-9\s'-]/g, ' ')
+                            .split(/\s+/)
+                            .filter(w => w.length > 2)
+                            .slice(0, 6)
+                            .join(' ');
+                        sectionTitle = firstWords ? `Argomenti: ${firstWords}` : 'Approfondimento Nautico';
+                        sectionSubtitle = 'Tutti i concetti chiave trattati in questa sezione';
+                    }
+
+                    if (customMainTitle) {
+                        sectionTitle = `${customMainTitle} — ${sectionTitle}`;
+                    }
+
+                    // Crea tappe granulari per ciascun sotto-argomento senza saltare nulla
+                    const lessonChunks = [];
+                    let cursor = 0;
+                    while (cursor < sec.text.length) {
+                        let end = Math.min(cursor + SUBTOPIC_CHUNK_SIZE, sec.text.length);
+                        if (end < sec.text.length) {
+                            const lastDot = sec.text.lastIndexOf('.', end);
+                            if (lastDot > cursor + SUBTOPIC_CHUNK_SIZE * 0.55) {
+                                end = lastDot + 1;
+                            }
+                        }
+                        const chunk = sec.text.slice(cursor, end).trim();
+                        if (chunk.length > 35) {
+                            lessonChunks.push({
+                                text: chunk,
+                                subtopicTitle: deriveSubtopicLabel(chunk, lessonChunks.length, sectionTitle)
+                            });
+                        }
+                        cursor = end;
+                    }
+
+                    if (lessonChunks.length > 0) {
+                        chapters.push({
+                            chapterTitle: sectionTitle,
+                            chapterSubtitle: sectionSubtitle,
+                            sourceName: src.name,
+                            icon: sectionIcon,
+                            lessonChunks
+                        });
+                    }
+                });
+            });
+
+            return chapters;
+        }
+
+        /**
+         * ============================================================================
+         * 8. TAB 2: CARICA FILE MULTIPLI & PDF GRANDI (160+ PAGINE) CON RESUME
          * ============================================================================
          */
         function renderUploadTab() {
@@ -1288,7 +1558,7 @@
                                 <div class="flex-1 min-w-0">
                                     <h3 class="font-brand font-bold text-base text-amber-950">Elaborazione in sospeso</h3>
                                     <p class="text-xs font-bold text-amber-800 mt-0.5 leading-relaxed">
-                                        Completati <strong>${pendingJob.nextChapterIndex} capitoli su ${pendingJob.chapters.length}</strong> di "${escapeHtml(pendingJob.label || 'Manuale')}". I capitoli già pronti sono salvati sul percorso!
+                                        Completate <strong>${pendingJob.nextChapterIndex} sezioni su ${pendingJob.chapters.length}</strong> di "${escapeHtml(pendingJob.label || 'Manuale')}". Le sezioni già pronte sono salvate sul percorso!
                                     </p>
                                 </div>
                             </div>
@@ -1309,16 +1579,16 @@
                     <div class="bg-gradient-to-br from-sky-500 to-blue-600 rounded-3xl p-5 text-white shadow-md">
                         <div class="flex items-center gap-3 mb-2">
                             <span class="text-3xl">📚</span>
-                            <h2 class="font-brand font-bold text-xl">Carica Manuali & Dispense</h2>
+                            <h2 class="font-brand font-bold text-xl">Sezioni & Tappe Approfondite</h2>
                         </div>
                         <p class="text-sky-100 text-sm font-semibold leading-relaxed">
-                            Seleziona uno o più file <strong>PDF (anche 160+ pagine)</strong>, TXT o MD. L'app legge tutte le pagine, le suddivide in capitoli sequenziali sul percorso e salva progressivamente ogni capitolo.
+                            Carica uno o più <strong>PDF (anche 160+ pagine)</strong>, TXT o MD. L'app riconosce gli argomenti e i titoli, crea <strong>sezioni tematiche</strong> e genera <strong>tante tappe dettagliate</strong> su ogni concetto senza saltare nulla.
                         </p>
                     </div>
 
                     <div>
-                        <label class="block text-xs font-black uppercase tracking-wider text-gray-500 mb-1.5">Nome Corso / Raccolta (opzionale)</label>
-                        <input id="custom-unit-title" type="text" placeholder="Es. Manuale Patente Nautica, Dispense Vela..." class="w-full px-4 py-3 rounded-2xl border-2 border-gray-200 focus:border-sky-400 focus:outline-none font-bold text-gray-700 text-sm">
+                        <label class="block text-xs font-black uppercase tracking-wider text-gray-500 mb-1.5">Prefisso corso / raccolta (opzionale)</label>
+                        <input id="custom-unit-title" type="text" placeholder="Lascia vuoto per usare i titoli degli argomenti..." class="w-full px-4 py-3 rounded-2xl border-2 border-gray-200 focus:border-sky-400 focus:outline-none font-bold text-gray-700 text-sm">
                     </div>
 
                     <!-- Selezione Multi-File -->
@@ -1330,7 +1600,7 @@
                         <label for="file-input" class="flex flex-col items-center justify-center w-full min-h-[115px] border-2 border-dashed border-sky-300 bg-sky-50/70 hover:bg-sky-50 rounded-2xl cursor-pointer transition-colors p-4 text-center">
                             <span class="text-3xl mb-1">📂</span>
                             <span class="font-extrabold text-sm text-sky-700">Tocca per caricare uno o più file</span>
-                            <span class="text-xs font-semibold text-gray-400 mt-0.5">Supporta selezione multipla e PDF lunghi</span>
+                            <span class="text-xs font-semibold text-gray-400 mt-0.5">Analisi completa pagina per pagina e suddivisione per argomenti</span>
                             <input id="file-input" type="file" multiple accept=".pdf,.txt,.md,.csv" class="hidden" onchange="handleMultiFileUpload(event)">
                         </label>
                     </div>
@@ -1365,20 +1635,20 @@
                             <label class="text-xs font-black uppercase tracking-wider text-gray-500">2. Oppure incolla testo / appunti</label>
                             <span id="char-count" class="text-xs font-bold text-gray-400">0 caratteri</span>
                         </div>
-                        <textarea id="study-text-input" rows="3" oninput="updateCharCount()" placeholder="Incolla qui appunti da trasformare in quiz..." class="w-full p-3.5 rounded-2xl border-2 border-gray-200 focus:border-sky-400 focus:outline-none text-sm font-semibold text-gray-700"></textarea>
+                        <textarea id="study-text-input" rows="3" oninput="updateCharCount()" placeholder="Incolla qui appunti o capitoli da trasformare in sezioni e tappe..." class="w-full p-3.5 rounded-2xl border-2 border-gray-200 focus:border-sky-400 focus:outline-none text-sm font-semibold text-gray-700"></textarea>
                     </div>
 
                     <button type="button" id="generate-btn" onclick="startFullCourseGeneration()" class="w-full py-4 rounded-2xl font-black text-base uppercase tracking-wider btn-3d btn-green flex items-center justify-center gap-2">
                         <span>✨</span>
-                        <span>CREA CAPITOLI SUL PERCORSO</span>
+                        <span>CREA SEZIONI & TAPPE SUL PERCORSO</span>
                     </button>
 
-                    <!-- Elenco Capitoli già generati -->
+                    <!-- Elenco Sezioni già generate -->
                     ${customUnits.length > 0 ? `
                         <div class="pt-4 border-t-2 border-gray-200 space-y-3">
                             <div class="flex items-center justify-between">
-                                <h3 class="font-brand font-bold text-base text-gray-800">Capitoli Caricati (${customUnits.length})</h3>
-                                <button type="button" onclick="deleteAllCustomUnits()" class="text-xs font-extrabold text-rose-500">Elimina tutti</button>
+                                <h3 class="font-brand font-bold text-base text-gray-800">Sezioni Generate (${customUnits.length})</h3>
+                                <button type="button" onclick="deleteAllCustomUnits()" class="text-xs font-extrabold text-rose-500">Elimina tutte</button>
                             </div>
                             <div class="space-y-2">
                                 ${customUnits.map(u => `
@@ -1432,9 +1702,9 @@
             container.classList.remove('hidden');
             const totalPages = queuedSources.reduce((acc, s) => acc + (s.pages || 1), 0);
             const totalChars = queuedSources.reduce((acc, s) => acc + s.text.length, 0);
-            const estUnits = Math.max(1, Math.ceil(totalChars / 14000));
+            const estLessons = Math.max(1, Math.ceil(totalChars / 1900));
 
-            if (badgeEl) badgeEl.textContent = `${totalPages} pag. • ~${estUnits} capitoli`;
+            if (badgeEl) badgeEl.textContent = `${totalPages} pag. • ~${estLessons} tappe`;
 
             listEl.innerHTML = queuedSources.map((src, idx) => `
                 <div class="flex items-center justify-between bg-white border-2 border-gray-200 rounded-2xl px-3.5 py-2.5">
@@ -1468,6 +1738,39 @@
             if (bEl) bEl.style.width = `${Math.min(100, Math.max(0, pct))}%`;
         }
 
+        function reconstructPdfPageLines(items) {
+            if (!Array.isArray(items) || items.length === 0) return '';
+            const sorted = [...items].sort((a, b) => {
+                const ay = a.transform ? a.transform[5] : 0;
+                const by = b.transform ? b.transform[5] : 0;
+                if (Math.abs(by - ay) > 5) return by - ay;
+                const ax = a.transform ? a.transform[4] : 0;
+                const bx = b.transform ? b.transform[4] : 0;
+                return ax - bx;
+            });
+
+            const lines = [];
+            let currentLine = [];
+            let lastY = null;
+
+            for (const item of sorted) {
+                const str = (item.str || '').trim();
+                if (!str) continue;
+                const y = item.transform ? item.transform[5] : 0;
+                if (lastY !== null && Math.abs(y - lastY) > 6) {
+                    lines.push(currentLine.join(' '));
+                    currentLine = [str];
+                } else {
+                    currentLine.push(str);
+                }
+                lastY = y;
+            }
+            if (currentLine.length > 0) {
+                lines.push(currentLine.join(' '));
+            }
+            return lines.join('\n');
+        }
+
         async function handleMultiFileUpload(event) {
             const files = Array.from(event.target.files || []);
             if (files.length === 0) return;
@@ -1489,13 +1792,13 @@
                         const arrayBuffer = await file.arrayBuffer();
                         const pdf = await window.pdfjsLib.getDocument({ data: arrayBuffer }).promise;
                         const totalPages = pdf.numPages;
-                        let fullText = '';
+                        let structuredText = '';
 
                         for (let p = 1; p <= totalPages; p++) {
                             const page = await pdf.getPage(p);
                             const content = await page.getTextContent();
-                            const pageStr = content.items.map(item => item.str).join(' ');
-                            fullText += ` ${pageStr}`;
+                            const pageLines = reconstructPdfPageLines(content.items);
+                            structuredText += `\n${pageLines}`;
 
                             if (p % 4 === 0 || p === totalPages) {
                                 setProgressUI(
@@ -1508,12 +1811,14 @@
                             }
                         }
 
-                        if (fullText.trim().length > 30) {
+                        const flatText = structuredText.replace(/\s+/g, ' ').trim();
+                        if (flatText.length > 30) {
                             queuedSources.push({
                                 name: cleanName,
                                 type: 'pdf',
                                 pages: totalPages,
-                                text: fullText.trim()
+                                text: flatText,
+                                structuredText: structuredText.trim()
                             });
                         } else {
                             showToast(`"${file.name}" sembra un PDF solo immagini (nessun testo selezionabile).`);
@@ -1526,7 +1831,8 @@
                                 name: cleanName,
                                 type: 'text',
                                 pages: Math.max(1, Math.ceil(txt.length / 2500)),
-                                text: txt.trim()
+                                text: txt.replace(/\s+/g, ' ').trim(),
+                                structuredText: txt.trim()
                             });
                         }
                     }
@@ -1545,48 +1851,6 @@
             }
         }
 
-        function splitCorpusIntoChapters(sources, customMainTitle) {
-            const chapters = [];
-            const LESSON_CHUNK_SIZE = 3600;
-            const LESSONS_PER_UNIT = 4;
-
-            sources.forEach((src) => {
-                const cleanText = src.text.replace(/\s+/g, ' ').trim();
-                if (!cleanText) return;
-
-                const lessonChunks = [];
-                let cursor = 0;
-
-                while (cursor < cleanText.length) {
-                    let end = Math.min(cursor + LESSON_CHUNK_SIZE, cleanText.length);
-                    if (end < cleanText.length) {
-                        const lastDot = cleanText.lastIndexOf('.', end);
-                        if (lastDot > cursor + (LESSON_CHUNK_SIZE * 0.6)) {
-                            end = lastDot + 1;
-                        }
-                    }
-                    const chunk = cleanText.slice(cursor, end).trim();
-                    if (chunk.length > 40) lessonChunks.push(chunk);
-                    cursor = end;
-                }
-
-                const totalParts = Math.max(1, Math.ceil(lessonChunks.length / LESSONS_PER_UNIT));
-                for (let u = 0; u < totalParts; u++) {
-                    const unitChunks = lessonChunks.slice(u * LESSONS_PER_UNIT, (u + 1) * LESSONS_PER_UNIT);
-                    const baseName = customMainTitle ? `${customMainTitle} - ${src.name}` : src.name;
-                    const partSuffix = totalParts > 1 ? ` - Cap. ${u + 1}/${totalParts}` : '';
-
-                    chapters.push({
-                        chapterTitle: `${baseName}${partSuffix}`,
-                        sourceName: src.name,
-                        lessonChunks: unitChunks
-                    });
-                }
-            });
-
-            return chapters;
-        }
-
         async function startFullCourseGeneration() {
             if (isGenerationRunning) return;
 
@@ -1599,7 +1863,8 @@
                     name: customTitle || 'Appunti Personali',
                     type: 'text',
                     pages: Math.max(1, Math.ceil(extraText.length / 2500)),
-                    text: extraText
+                    text: extraText.replace(/\s+/g, ' ').trim(),
+                    structuredText: extraText
                 });
             }
 
@@ -1610,13 +1875,13 @@
 
             const chaptersPlan = splitCorpusIntoChapters(allSources, customTitle);
             if (chaptersPlan.length === 0) {
-                showToast('Testo troppo breve per generare capitoli.');
+                showToast('Testo troppo breve per generare sezioni e tappe.');
                 return;
             }
 
             pendingJob = {
                 jobId: `job-${Date.now()}`,
-                label: customTitle || allSources.map(s => s.name).join(', '),
+                label: customTitle || chaptersPlan[0]?.chapterTitle || 'Manuale Nautico',
                 chapters: chaptersPlan,
                 nextChapterIndex: 0
             };
@@ -1659,7 +1924,7 @@
                 { color: 'orange', hex: '#ff9600', darkHex: '#e58600' },
                 { color: 'green', hex: '#58cc02', darkHex: '#46a302' }
             ];
-            const icons = ['⚓', '🧭', '⛵', '🚨', '🌊', '📜', '🛟', '🚤'];
+            const icons = ['⚓', '🧭', '⛵', '🚨', '🌊', '📜', '🛟', '🚤', '🪢'];
 
             try {
                 const total = pendingJob.chapters.length;
@@ -1669,20 +1934,26 @@
                     const generatedLessons = [];
 
                     for (let lIdx = 0; lIdx < chapter.lessonChunks.length; lIdx++) {
+                        const chunkItem = chapter.lessonChunks[lIdx];
+                        const chunkText = typeof chunkItem === 'string' ? chunkItem : chunkItem.text;
+                        const subtopicTitle = typeof chunkItem === 'object' && chunkItem.subtopicTitle
+                            ? chunkItem.subtopicTitle
+                            : `Tappa ${lIdx + 1}`;
+
                         const pct = ((cIdx + (lIdx / chapter.lessonChunks.length)) / total) * 100;
                         setProgressUI(
                             true,
-                            `Capitolo ${cIdx + 1} di ${total}`,
-                            `Creazione Tappa ${lIdx + 1}/${chapter.lessonChunks.length}...`,
+                            `${chapter.chapterTitle}`,
+                            `Tappa ${lIdx + 1}/${chapter.lessonChunks.length}: ${subtopicTitle}...`,
                             pct
                         );
                         await new Promise(r => setTimeout(r, 15));
 
                         const lessonObj = await buildLessonFromChunk(
                             chapter.chapterTitle,
-                            lIdx + 1,
-                            chapter.lessonChunks[lIdx],
-                            icons[(cIdx * 4 + lIdx) % icons.length]
+                            subtopicTitle,
+                            chunkText,
+                            icons[(cIdx * 5 + lIdx) % icons.length]
                         );
                         generatedLessons.push(lessonObj);
                     }
@@ -1693,8 +1964,8 @@
                     if (!appState.units.some(u => u.id === unitId)) {
                         appState.units.push({
                             id: unitId,
-                            title: `Unità ${appState.units.length + 1}: ${chapter.chapterTitle}`,
-                            subtitle: `Fonte: ${chapter.sourceName} (${generatedLessons.length} tappe)`,
+                            title: chapter.chapterTitle,
+                            subtitle: chapter.chapterSubtitle || `${generatedLessons.length} tappe • Fonte: ${chapter.sourceName}`,
                             color: theme.color,
                             hex: theme.hex,
                             darkHex: theme.darkHex,
@@ -1711,13 +1982,13 @@
                 pendingJob = null;
                 try { localStorage.removeItem(PENDING_JOB_KEY); } catch (e) {}
                 SoundFX.complete();
-                showToast('Tutti i capitoli sono stati creati sul tuo percorso!');
+                showToast('Tutte le sezioni e le tappe sono pronte sul percorso!');
                 isGenerationRunning = false;
                 updateResumeBannerUI();
                 switchTab('path');
             } catch (err) {
                 console.error(err);
-                showToast('Elaborazione interrotta: i capitoli già creati sono salvati!');
+                showToast('Elaborazione interrotta: le sezioni già create sono salvate!');
             } finally {
                 isGenerationRunning = false;
                 setProgressUI(false);
@@ -1731,9 +2002,9 @@
 
         /**
          * Genera domande variegate (Scelta Multipla, Vero/Falso, Abbinamento) dal testo
-         * utilizzando Gemini API se disponibile, oppure il motore deterministico locale offline.
+         * del sotto-argomento, coprendo ogni frase/concetto rilevante senza salti.
          */
-        async function buildLessonFromChunk(chapterTitle, lessonNum, chunkText, icon) {
+        async function buildLessonFromChunk(sectionTitle, subtopicTitle, chunkText, icon) {
             const apiKey = "";
             if (apiKey) {
                 try {
@@ -1742,7 +2013,7 @@
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({
-                            contents: [{ parts: [{ text: `Crea 4 domande quiz in italiano (JSON array con campi type: mc|tf, prompt, options, answer, explanation) su questo testo di Patente Nautica:\n${chunkText}` }] }],
+                            contents: [{ parts: [{ text: `Crea fino a 6 domande quiz approfondite in italiano (JSON array con campi type: mc|tf|match, prompt, options, answer, explanation, pairs) sulla sezione "${sectionTitle}" - sotto-argomento "${subtopicTitle}", senza saltare alcun concetto del testo:\n${chunkText}` }] }],
                             generationConfig: { responseMimeType: "application/json" }
                         })
                     });
@@ -1755,7 +2026,7 @@
                             if (valid.length >= 2) {
                                 return {
                                     id: `ai-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-                                    title: `Tappa ${lessonNum}`,
+                                    title: subtopicTitle,
                                     icon,
                                     questions: valid
                                 };
@@ -1765,47 +2036,91 @@
                 } catch (e) {}
             }
 
-            return buildDeterministicLesson(chapterTitle, lessonNum, chunkText, icon);
+            return buildDeterministicLesson(sectionTitle, subtopicTitle, chunkText, icon);
         }
 
-        function buildDeterministicLesson(chapterTitle, lessonNum, text, icon) {
+        function buildDeterministicLesson(sectionTitle, subtopicTitle, text, icon) {
             const sentences = text
-                .split(/[.!?]\s+/)
-                .map(s => s.trim())
-                .filter(s => s.length > 35 && s.length < 220);
+                .split(/(?<=[.!?])\s+/)
+                .map(s => s.replace(/\s+/g, ' ').trim())
+                .filter(s => s.length > 28 && s.length < 260);
 
             const questions = [];
+            const maxQuestions = Math.min(6, sentences.length);
 
-            for (let i = 0; i < Math.min(5, sentences.length); i++) {
+            for (let i = 0; i < maxQuestions; i++) {
                 const s = sentences[i];
-                if (i % 2 === 0 && sentences.length >= 4) {
-                    const others = sentences
+                const shortClaim = s.slice(0, 95) + (s.length > 95 ? '...' : '');
+
+                if (i % 3 === 0 && sentences.length >= 3) {
+                    const distractors = sentences
                         .filter((_, idx) => idx !== i)
                         .slice(0, 3)
-                        .map(o => o.slice(0, 90) + (o.length > 90 ? '...' : ''));
-                    const correctText = s.slice(0, 90) + (s.length > 90 ? '...' : '');
-                    const options = [correctText, ...others].sort(() => Math.random() - 0.5);
+                        .map(o => o.slice(0, 95) + (o.length > 95 ? '...' : ''));
+                    const options = [shortClaim, ...distractors].sort(() => Math.random() - 0.5);
                     questions.push({
                         type: 'mc',
-                        prompt: `Quale di queste affermazioni appartiene al capitolo "${chapterTitle}"?`,
+                        prompt: `[${subtopicTitle}] Quale affermazione corrisponde esattamente al testo di "${sectionTitle}"?`,
                         options,
-                        answer: Math.max(0, options.indexOf(correctText)),
-                        explanation: `Dal testo originale: "${s}."`
+                        answer: Math.max(0, options.indexOf(shortClaim)),
+                        explanation: `Dal testo di "${subtopicTitle}": "${s}"`
                     });
-                } else {
+                } else if (i % 3 === 1) {
                     questions.push({
                         type: 'tf',
-                        prompt: `Secondo il testo (${chapterTitle}): "${s}." — È corretto?`,
+                        prompt: `Vero o falso in "${subtopicTitle}": ${s}`,
                         answer: true,
-                        explanation: `Confermato dal manuale: "${s}."`
+                        explanation: `Confermato dal manuale (${sectionTitle}): "${s}"`
                     });
+                } else {
+                    const keyTermMatch = s.match(/^([A-ZÀ-Ü][A-Za-zÀ-ÖØ-öø-ÿ\s'’-]{3,36}?)(?:\s+è\b|\s+sono\b|\s+indica\b|\s+rappresenta\b|\s+significa\b)/);
+                    if (keyTermMatch && keyTermMatch[1] && sentences.length >= 2) {
+                        const term = keyTermMatch[1].trim();
+                        const otherSentences = sentences
+                            .filter((_, idx) => idx !== i)
+                            .slice(0, 3)
+                            .map(o => o.slice(0, 88) + (o.length > 88 ? '...' : ''));
+                        const options = [shortClaim, ...otherSentences].sort(() => Math.random() - 0.5);
+                        questions.push({
+                            type: 'mc',
+                            prompt: `Che cosa stabilisce il testo riguardo a "${term}" (${subtopicTitle})?`,
+                            options,
+                            answer: Math.max(0, options.indexOf(shortClaim)),
+                            explanation: `Riferimento diretto: "${s}"`
+                        });
+                    } else {
+                        questions.push({
+                            type: 'tf',
+                            prompt: `Secondo "${sectionTitle}" (${subtopicTitle}): "${s}" — È corretto?`,
+                            answer: true,
+                            explanation: `Dal testo: "${s}"`
+                        });
+                    }
                 }
+            }
+
+            // Se ci sono almeno 3 frasi con concetto e definizione/spiegazione, aggiungi anche una domanda di abbinamento
+            const pairCandidates = [];
+            for (const s of sentences) {
+                const parts = s.split(/:\s+/);
+                if (parts.length === 2 && parts[0].length >= 3 && parts[0].length <= 36 && parts[1].length >= 6 && parts[1].length <= 65) {
+                    pairCandidates.push({ left: parts[0].trim(), right: parts[1].trim() });
+                }
+                if (pairCandidates.length === 3) break;
+            }
+            if (pairCandidates.length >= 2) {
+                questions.push({
+                    type: 'match',
+                    prompt: `Abbina ogni concetto di "${subtopicTitle}" alla sua definizione`,
+                    pairs: pairCandidates,
+                    explanation: `Concetti chiave estratti da "${subtopicTitle}".`
+                });
             }
 
             if (questions.length === 0) {
                 questions.push({
                     type: 'tf',
-                    prompt: `Hai completato la lettura della sezione ${lessonNum} di "${chapterTitle}".`,
+                    prompt: `Hai completato l'analisi di "${subtopicTitle}" in "${sectionTitle}".`,
                     answer: true,
                     explanation: 'Tappa completata!'
                 });
@@ -1813,7 +2128,7 @@
 
             return {
                 id: `loc-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-                title: `Tappa ${lessonNum}`,
+                title: subtopicTitle,
                 icon,
                 questions
             };
@@ -1827,7 +2142,7 @@
             appState.units = appState.units.filter(u => u.id !== unitId);
             appState.completedLessons = appState.completedLessons.filter(id => !ids.includes(id));
             saveState();
-            showToast('Capitolo eliminato.');
+            showToast('Sezione eliminata.');
             if (currentTab === 'upload') renderUploadTab();
             else renderPathTab();
         }
@@ -1838,13 +2153,13 @@
             appState.units = appState.units.filter(u => !u.isCustom);
             appState.completedLessons = appState.completedLessons.filter(id => !ids.includes(id));
             saveState();
-            showToast('Tutti i capitoli caricati sono stati rimossi.');
+            showToast('Tutte le sezioni caricate sono state rimosse.');
             renderUploadTab();
         }
 
         /**
          * ============================================================================
-         * 8. TAB 3: CONDIVIDI CON UN AMICO (Link reale + Pacchetto Capitoli JSON/Testo)
+         * 9. TAB 3: CONDIVIDI CON UN AMICO (Link reale + Pacchetto Capitoli JSON/Testo)
          * ============================================================================
          */
         function getCleanCurrentAppUrl() {
@@ -1871,7 +2186,7 @@
                             <h2 class="font-brand font-bold text-xl">Condividi con un Amico</h2>
                         </div>
                         <p class="text-emerald-50 text-sm font-semibold leading-relaxed">
-                            Manda il link reale dell'app al tuo amico e condividi il pacchetto con tutti i capitoli già generati dai tuoi file (con progressi azzerati per lui).
+                            Manda il link reale dell'app al tuo amico e condividi il pacchetto con tutte le sezioni e tappe già generate (con progressi azzerati per lui).
                         </p>
                     </div>
 
@@ -1900,19 +2215,19 @@
                         </div>
                     </div>
 
-                    <!-- 2. Esporta Pacchetto Capitoli (File JSON + Codice Testo) -->
+                    <!-- 2. Esporta Pacchetto Sezioni (File JSON + Codice Testo) -->
                     <div class="bg-white border-2 border-gray-200 rounded-3xl p-5 space-y-3">
                         <div class="flex items-center justify-between gap-2">
                             <div class="flex items-center gap-2">
                                 <span class="w-7 h-7 rounded-full bg-amber-100 text-amber-700 font-black text-xs flex items-center justify-center">2</span>
-                                <h3 class="font-brand font-bold text-base text-gray-800">Pacchetto Capitoli</h3>
+                                <h3 class="font-brand font-bold text-base text-gray-800">Pacchetto Sezioni</h3>
                             </div>
                             <span class="bg-amber-100 text-amber-800 text-[11px] font-black px-2.5 py-0.5 rounded-full shrink-0">
-                                ${totalUnits} Unità • ${totalQuiz} Quiz
+                                ${totalUnits} Sezioni • ${totalQuiz} Quiz
                             </span>
                         </div>
                         <p class="text-xs font-semibold text-gray-500 leading-relaxed">
-                            Contiene le unità base e i <strong>${customUnits.length} capitoli</strong> generati dai tuoi file, senza i tuoi XP o tappe completate.
+                            Contiene le sezioni base e le <strong>${customUnits.length} sezioni</strong> generate dai tuoi file, senza i tuoi XP o tappe completate.
                         </p>
                         <button type="button" onclick="shareCoursePackageWithFriend()" class="w-full py-3.5 rounded-2xl font-black text-xs sm:text-sm uppercase tracking-wider btn-3d btn-blue flex items-center justify-center gap-2">
                             <span>📤</span>
@@ -1971,7 +2286,7 @@
             return {
                 app: 'NauticaLingo',
                 packageType: 'course_bundle',
-                version: 4,
+                version: 5,
                 createdAt: new Date().toISOString(),
                 unitsCount: cleanUnits.length,
                 units: cleanUnits
@@ -2027,8 +2342,8 @@
                 const file = new File([jsonStr], fileName, { type: 'application/json' });
                 if (navigator.canShare && navigator.canShare({ files: [file] })) {
                     await navigator.share({
-                        title: 'Pacchetto Capitoli NauticaLingo',
-                        text: `Pacchetto NauticaLingo con ${pkg.unitsCount} capitoli per la patente nautica.`,
+                        title: 'Pacchetto Sezioni NauticaLingo',
+                        text: `Pacchetto NauticaLingo con ${pkg.unitsCount} sezioni per la patente nautica.`,
                         files: [file]
                     });
                     return;
@@ -2051,7 +2366,7 @@
             document.body.appendChild(a);
             a.click();
             a.remove();
-            showToast('Pacchetto capitoli scaricato!');
+            showToast('Pacchetto sezioni scaricato!');
         }
 
         function applyImportedPackageData(rawText) {
@@ -2079,8 +2394,8 @@
                     if (!exists) {
                         appState.units.push({
                             id: `shared-${Date.now()}-${idx}`,
-                            title: u.title || `Capitolo Condiviso ${idx + 1}`,
-                            subtitle: u.subtitle || 'Importato da un amico',
+                            title: u.title || `Sezione Condivisa ${idx + 1}`,
+                            subtitle: u.subtitle || 'Importata da un amico',
                             color: u.color || 'blue',
                             hex: u.hex || '#1cb0f6',
                             darkHex: u.darkHex || '#1899d6',
@@ -2093,7 +2408,7 @@
 
                 saveState();
                 SoundFX.complete();
-                showToast(added > 0 ? `Aggiunti ${added} nuovi capitoli al percorso!` : 'Questi capitoli erano già presenti sul percorso.');
+                showToast(added > 0 ? `Aggiunte ${added} nuove sezioni al percorso!` : 'Queste sezioni erano già presenti sul percorso.');
                 switchTab('path');
                 return true;
             } catch (err) {
@@ -2128,7 +2443,7 @@
 
         /**
          * ============================================================================
-         * 9. TAB 4: RIPASSO ERRORI & STATISTICHE
+         * 10. TAB 4: RIPASSO ERRORI & STATISTICHE
          * ============================================================================
          */
         function renderReviewTab() {
@@ -2195,7 +2510,7 @@
 
         /**
          * ============================================================================
-         * 10. MOTORE QUIZ & LEZIONE DETERMINISTICO (ANTI-BLOCCO)
+         * 11. MOTORE QUIZ & LEZIONE DETERMINISTICO (ANTI-BLOCCO)
          * ============================================================================
          */
         function sanitizeQuestion(q) {
@@ -2637,7 +2952,7 @@
 
         /**
          * ============================================================================
-         * 11. AVVIO IMMEDIATO DELL'APPLICAZIONE
+         * 12. AVVIO IMMEDIATO DELL'APPLICAZIONE
          * ============================================================================
          */
         function bootstrapApp() {
